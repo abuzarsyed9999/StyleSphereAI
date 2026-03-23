@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleSphere AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: { DEFAULT: "#C9A84C", light: "#E8C97A", dark: "#A07830" },
+              luxury: {
+                DEFAULT: "#0F0F0F",
+                card: "#1A1A1A",
+                border: "#2A2A2A",
+              },
+              navy: { DEFAULT: "#1A1A2E", light: "#2A2A4E" },
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+            animation: {
+              "fade-in": "fadeIn 0.6s ease forwards",
+              "slide-up": "slideUp 0.6s ease forwards",
+              "slide-down": "slideDown 0.4s ease forwards",
+              glow: "glow 2s ease-in-out infinite alternate",
+              shimmer: "shimmer 1.5s infinite",
+              float: "float 3s ease-in-out infinite",
+            },
+            keyframes: {
+              fadeIn: { from: { opacity: "0" }, to: { opacity: "1" } },
+              slideUp: {
+                from: { opacity: "0", transform: "translateY(30px)" },
+                to: { opacity: "1", transform: "translateY(0)" },
+              },
+              slideDown: {
+                from: { opacity: "0", transform: "translateY(-20px)" },
+                to: { opacity: "1", transform: "translateY(0)" },
+              },
+              glow: {
+                from: { boxShadow: "0 0 10px #C9A84C33" },
+                to: { boxShadow: "0 0 30px #C9A84C88" },
+              },
+              shimmer: {
+                "0%": { backgroundPosition: "-200% 0" },
+                "100%": { backgroundPosition: "200% 0" },
+              },
+              float: {
+                "0%,100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+            },
+            backdropBlur: { xs: "2px" },
+          },
+        },
+      };
+    </script>
+
+    <!-- Global Styles -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #0f0f0f;
+        color: #f5f5f5;
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1a1a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c9a84c;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #e8c97a;
+      }
+
+      /* Selection Color */
+      ::selection {
+        background: #c9a84c33;
+        color: #e8c97a;
+      }
+
+      /* Glassmorphism utility */
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .glass-gold {
+        background: rgba(201, 168, 76, 0.08);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(201, 168, 76, 0.2);
+      }
+
+      /* Gold gradient text */
+      .text-gold-gradient {
+        background: linear-gradient(135deg, #c9a84c, #e8c97a, #c9a84c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Shimmer skeleton */
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          #1a1a1a 25%,
+          #2a2a2a 50%,
+          #1a1a1a 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+
+      /* Smooth transitions on all interactive elements */
+      a,
+      button {
+        transition: all 0.3s ease;
+      }
+
+      /* Gold button */
+      .btn-gold {
+        background: linear-gradient(135deg, #c9a84c, #e8c97a);
+        color: #0f0f0f;
+        font-weight: 700;
+        border-radius: 4px;
+        padding: 12px 28px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+      }
+
+      /* Outline button */
+      .btn-outline {
+        background: transparent;
+        color: #c9a84c;
+        font-weight: 600;
+        border-radius: 4px;
+        padding: 12px 28px;
+        border: 1px solid #c9a84c;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .btn-outline:hover {
+        background: #c9a84c;
+        color: #0f0f0f;
+        transform: translateY(-2px);
+      }
+
+      /* Card hover effect */
+      .card-hover {
+        transition: all 0.4s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Scroll reveal — add class via JS */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
